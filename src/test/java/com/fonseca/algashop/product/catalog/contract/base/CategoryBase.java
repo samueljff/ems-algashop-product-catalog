@@ -19,6 +19,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.nio.charset.StandardCharsets;
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -111,6 +112,10 @@ public class CategoryBase {
 
     private void mockFindCategoryById(UUID validCategoryId) {
         Mockito.when(categoryQueryService.findById(validCategoryId))
-            .thenReturn(CategoryOutputTestDataBuilder.aCategory().id(validCategoryId).build());
+            .thenReturn(CategoryOutputTestDataBuilder.aCategory()
+                .id(validCategoryId)
+                .version(1L)
+                .updatedAt(OffsetDateTime.now())
+                .build());
     }
 }
