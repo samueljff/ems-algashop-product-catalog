@@ -37,6 +37,6 @@ management:
         readiness:
           include: mongo,readinessState
       status:
-        order: "DOW, OUT_OF_SERVICE, UNKNOWN, DEGRADED, UP"
+        order: "DOWN, OUT_OF_SERVICE, UNKNOWN, DEGRADED, UP"
 info:
-  app.name: Algashop Product Catalog
+  app.name: Algashop Product Catalog API

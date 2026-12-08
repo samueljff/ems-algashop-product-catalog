@@ -16,7 +16,7 @@ spring:
         enabled: true
         path-style-access-enabled: true
   cache:
-    type: REDIS
+    type: redis
   mongodb:
     uri: {catalog.params.mongodb.uri}
   data:
@@ -52,10 +52,10 @@ algashop:
 
 eureka:
   client:
-    service-url:
+    serviceUrl:
       defaultZone: http://service-registry:8761/eureka
     healthcheck:
       enabled: true
   instance:
-    instance-id: ${random.uuid}
+    instanceId: ${random.uuid}
     prefer-ip-address: true
