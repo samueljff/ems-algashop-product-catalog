@@ -11,6 +11,7 @@ import com.fonseca.algashop.product.catalog.domain.model.category.CategoryNotFou
 import com.fonseca.algashop.product.catalog.infrastructure.security.SecurityAnnotations.*;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/products")
 @RequiredArgsConstructor
+@Slf4j
 public class ProductController {
 
     private final ProductQueryService productQueryService;
@@ -63,6 +65,7 @@ public class ProductController {
     @GetMapping("/{productId}")
     @CanReadProducts
     public ResponseEntity<ProductDetailOutput> findBYId(@PathVariable UUID productId) {
+        log.info("Get product {}", productId);
         ProductDetailOutput product = productQueryService.findById(productId);
         return ResponseEntity.ok()
             .cacheControl(CacheControl.maxAge(Duration.ofMillis(1)).cachePublic())
