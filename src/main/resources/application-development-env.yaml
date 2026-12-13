@@ -53,6 +53,12 @@ eureka:
     instanceId: ${random.uuid}
     prefer-ip-address: true
 
+logging:
+  level:
+    com.netflix.discovery.DiscoveryClient: OFF
+    com.netflix.discovery: OFF
+    com.netflix.eureka: OFF
+
 #logging:
 #  level:
 #    org.mongodb.driver.protocol.command: DEBUG
