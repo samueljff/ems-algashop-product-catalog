@@ -13,6 +13,7 @@ import com.fonseca.algashop.product.catalog.infrastructure.security.SecurityAnno
 import com.fonseca.algashop.product.catalog.infrastructure.security.SecurityAnnotations.CanWriteProductsStock;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
@@ -65,21 +66,27 @@ public class ProductController {
 
     @GetMapping("/{productId}")
     @CanReadProducts
+    @SneakyThrows
     public ResponseEntity<ProductDetailOutput> findBYId(@PathVariable UUID productId) {
         log.info("Get product {}", productId);
+            Thread.sleep(Duration.ofMillis(100));
         ProductDetailOutput product = productQueryService.findById(productId);
         return ResponseEntity.ok()
-            .cacheControl(CacheControl.maxAge(Duration.ofMillis(1)).cachePublic())
+            .cacheControl(CacheControl.maxAge(Duration.ofMinutes(1)).cachePublic())
             .eTag("product:id:" + product.getId() + ":v:" + product.getVersion())
             .lastModified(product.getUpdatedAt().toInstant())
             .body(product);
     }
 
+    @SneakyThrows
     @GetMapping
     @CanReadProducts
-    public PageModel<ProductSummaryOutput> filter(ProductFilter productFilter) {
-
-        return productQueryService.filter(productFilter);
+    public ResponseEntity<PageModel<ProductSummaryOutput>> filter(ProductFilter productFilter) {
+        log.info("Get product filter!");
+        Thread.sleep(Duration.ofMillis(100));
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.maxAge(Duration.ofMinutes(1)).cachePublic())
+            .body(productQueryService.filter(productFilter));
     }
 
     @PostMapping("/{productId}/restock")

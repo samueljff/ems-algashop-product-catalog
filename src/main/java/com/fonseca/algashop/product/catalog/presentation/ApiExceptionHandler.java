@@ -4,6 +4,7 @@ import com.fonseca.algashop.product.catalog.application.ResourceNotFoundExceptio
 import com.fonseca.algashop.product.catalog.domain.model.DomainEntityNotFoundException;
 import com.fonseca.algashop.product.catalog.domain.model.DomainException;
 import com.fonseca.algashop.product.catalog.infrastructure.storage.s3.StorageProviderException;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.MessageSource;
@@ -70,7 +71,8 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler({Exception.class})
-    public ProblemDetail handleException(Exception e) {
+    public ProblemDetail handleException(Exception e, HttpServletRequest request) {
+        log.error("Unexpected error on {}", request.getRequestURI(), e);
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
         problemDetail.setTitle("Internal Server Error");
         problemDetail.setDetail("An unexpected internal error occurred.");
