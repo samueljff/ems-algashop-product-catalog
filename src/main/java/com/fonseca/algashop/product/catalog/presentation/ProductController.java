@@ -13,6 +13,7 @@ import com.fonseca.algashop.product.catalog.infrastructure.security.SecurityAnno
 import com.fonseca.algashop.product.catalog.infrastructure.security.SecurityAnnotations.CanWriteProductsStock;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
@@ -69,7 +70,7 @@ public class ProductController {
         log.info("Get product {}", productId);
         ProductDetailOutput product = productQueryService.findById(productId);
         return ResponseEntity.ok()
-            .cacheControl(CacheControl.maxAge(Duration.ofMinutes(1)).cachePublic())
+            .cacheControl(CacheControl.noCache())
             .eTag("product:id:" + product.getId() + ":v:" + product.getVersion())
             .lastModified(product.getUpdatedAt().toInstant())
             .body(product);
